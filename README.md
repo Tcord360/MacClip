@@ -1,6 +1,6 @@
 # Clipboard Sync (MacMod's tool)
 
-A tool for [MacMod's](https://github.com/Tcord360/MacMods): copy on your Mac and paste on your Android phone, and the other way around. The phone's half is part of the [DroidDrop](https://github.com/Tcord360/PhotoSync) Android app.
+A tool for [MacMod's](https://github.com/Tcord360/MacMods): copy on your Mac and paste on your Android phone, and the other way around. The phone's half is part of the [DropDroid](https://github.com/Tcord360/PhotoSync) Android app.
 
 - **Text and pictures**, including screenshots. A single picture copied in Finder works too.
 - **Straight from one device to the other** over your own Wi-Fi or your phone's hotspot, encrypted. Nothing goes through a server.
@@ -10,12 +10,12 @@ A tool for [MacMod's](https://github.com/Tcord360/MacMods): copy on your Mac and
 ## Set up
 
 1. In MacMod's, open Settings › Clipboard Sync and click **Pair a Phone**.
-2. In DroidDrop on the phone, tap **Set up clipboard sync** and choose your Mac.
+2. In DropDroid on the phone, tap **Set up clipboard sync** and choose your Mac.
 3. Both show a 6-digit code. If it's the same, confirm on both.
 
 **Mac to phone** works right away. **Phone to Mac** needs one more step, because Android doesn't let apps see the clipboard in the background:
 
-- **By itself:** turn on *DroidDrop: send what I copy* under Accessibility on the phone. It notices when you tap Copy, then sends the clipboard.
+- **By itself:** turn on *DropDroid: send what I copy* under Accessibility on the phone. It notices when you tap Copy, then sends the clipboard.
 - **By hand:** *Send to Mac* in the menu of selected text, the *Send clipboard* tile in Quick Settings, or the button in the notification.
 
 ## Protocol
