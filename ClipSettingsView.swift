@@ -46,7 +46,7 @@ struct ClipSettingsView: View {
             } header: {
                 Text("Phones")
             } footer: {
-                Text("On your Android phone, open PhotoSync and turn on Clipboard sync. "
+                Text("On your Android phone, open MacDroid and turn on Clipboard sync. "
                      + (sync.addresses.isEmpty ? "" : "If the phone can't find this Mac, type its address there: \(sync.addresses)."))
             }
 
@@ -89,7 +89,7 @@ struct ClipSettingsView: View {
         } else if sync.pairingUntil != nil {
             HStack {
                 ProgressView().controlSize(.small)
-                Text("Waiting for your phone. Open PhotoSync and choose this Mac under Clipboard sync.")
+                Text("Waiting for your phone. Open MacDroid and choose this Mac under Clipboard sync.")
                 Spacer()
                 Button("Stop") { sync.stopPairing() }
             }

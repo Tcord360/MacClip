@@ -3,7 +3,7 @@
 
     clip_peer.py mac [--port 8766] [--control 8767]   a Mac that accepts any phone, with an
                                                       HTTP control port for tests
-Needs the `cryptography` package. The same file is used in MacClip and PhotoSync.
+Needs the `cryptography` package. The same file is used in MacClip and MacDroid.
 """
 import argparse, base64, hashlib, http.server, json, os, socket, struct, threading, time, uuid
 
