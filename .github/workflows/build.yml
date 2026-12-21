@@ -1,0 +1,63 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Using $XC"
+          sudo xcode-select -s "$XC"
+          swift --version
+
+      - name: Test with a stand-in phone
+        timeout-minutes: 10
+        run: |
+          ./testing/build.sh
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" -q install cryptography
+          "$RUNNER_TEMP/venv/bin/python" testing/test_mac.py build/testing/macclip-test build/testing/run
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-run
+          path: build/testing/run
+          if-no-files-found: ignore
+
+      # Clipboard Sync is a MacMod's tool (github.com/Tcord360/MacMods).
+      # MacMod's update button reads module.json from the "macmod" release.
+      - name: Build MacMod's plug-in
+        run: |
+          chmod +x macmod/build_module.sh
+          ./macmod/build_module.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macmod-plugin
+          path: |
+            build/macmod/*.macmod.zip
+            build/macmod/module.json
+
+      - name: Publish MacMod's plug-in to the "macmod" release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete macmod --repo "${{ github.repository }}" --yes --cleanup-tag || true
+          gh release create macmod build/macmod/*.macmod.zip build/macmod/module.json \
+            --repo "${{ github.repository }}" --latest=false \
+            --title "MacMod's plug-in (build ${{ github.run_number }})" \
+            --notes "Clipboard Sync for MacMod's, built from ${GITHUB_SHA::7}. MacMod's installs it by itself from its update button."
