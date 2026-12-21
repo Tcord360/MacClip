@@ -30,9 +30,6 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" -q install cryptography
           "$RUNNER_TEMP/venv/bin/python" testing/test_mac.py build/testing/macclip-test build/testing/run
 
-      - name: TEMP show pictures
-        if: always()
-        run: for f in build/testing/run/[123]*.png; do sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out /tmp/o.jpg >/dev/null; echo "IMG $(basename $f) $(base64 -i /tmp/o.jpg | tr -d '\n')"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
